@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEETORA | Discover & Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">MEET<span>ORA</span></div>
+
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#explore">استكشف</a>
+        <a href="#about">عن المنصة</a>
+    </nav>
+
+    <button class="admin-btn" onclick="openLogin()">ADMIN</button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="badge">WELCOME TO MEETORA</span>
+
+        <h1>
+            اكتشف عالماً جديداً
+            <span>من التواصل</span>
+        </h1>
+
+        <p>
+            منصة MEETORA تجمع لك البيانات والمعلومات
+            في مكان واحد بتجربة سهلة وعصرية.
+        </p>
+
+        <a href="#explore" class="main-btn">ابدأ الاستكشاف ←</a>
+    </div>
+
+    <div class="hero-card">
+        <div class="circle">M</div>
+        <h2>MEETORA</h2>
+        <p>Connect. Discover. Experience.</p>
+    </div>
+</section>
+
+<section class="explore" id="explore">
+
+    <div class="section-title">
+        <span>DISCOVER</span>
+        <h2>استكشف البيانات</h2>
+        <p>اكتشف أحدث البيانات المضافة إلى المنصة.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="ابحث عن أي بيانات..." oninput="displayData()">
+    </div>
+
+    <div class="data-grid" id="dataGrid"></div>
+
+</section>
+
+<section class="about" id="about">
+    <h2>لماذا MEETORA؟</h2>
+    <p>
+        تجربة مختلفة تجمع بين البساطة والسرعة
+        والتصميم العصري للوصول إلى المعلومات.
+    </p>
+</section>
+
+<footer>
+    <div class="logo">MEET<span>ORA</span></div>
+    <p>© 2026 MEETORA. All Rights Reserved.</p>
+</footer>
+
+
+<!-- ADMIN LOGIN -->
+
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+
+        <button class="close" onclick="closeLogin()">×</button>
+
+        <h2>ADMIN LOGIN</h2>
+        <p>سجل الدخول للوصول إلى لوحة الإدارة</p>
+
+        <input type="password" id="adminPassword"
+        placeholder="كلمة مرور الإدارة">
+
+        <button class="main-btn" onclick="login()">دخول</button>
+
+        <p id="loginError"></p>
+
+    </div>
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+    <div class="dash-header">
+        <div>
+            <h2>MEETORA CONTROL</h2>
+            <p>لوحة التحكم الإدارية</p>
+        </div>
+
+        <button onclick="logout()">تسجيل الخروج</button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3 id="totalData">0</h3>
+            <p>إجمالي البيانات</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="totalCategories">0</h3>
+            <p>التصنيفات</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>ACTIVE</h3>
+            <p>حالة المنصة</p>
+        </div>
+
+    </div>
+
+    <div class="add-section">
+
+        <h2>إضافة بيانات جديدة</h2>
+
+        <input type="text" id="dataTitle"
+        placeholder="عنوان البيانات">
+
+        <input type="text" id="dataCategory"
+        placeholder="التصنيف">
+
+        <textarea id="dataDescription"
+        placeholder="وصف البيانات"></textarea>
+
+        <button class="main-btn" onclick="addData()">
+            + إضافة البيانات
+        </button>
+
+    </div>
+
+    <div class="manage-section">
+
+        <h2>إدارة البيانات</h2>
+
+        <div id="adminData"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
